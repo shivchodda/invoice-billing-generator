@@ -1,11 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Invoice and Billing Generator</title>
+
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    
+    <header>
+        <h1>Invoice and Billing Generator</h1>
+        <p>Simple and Efficient billing management</p>
+    </header>
+
+    <div class="container">
+
+        <div class="left-column">
+            <section class="card">
+                <h2>Business Details</h2>
+
+                <label for="businessName">Business Name</label>
+                <input type="text" id="businessName" placeholder="Enter Business Name">
+
+                <label for="businessPhone">Business Phone</label>
+                <input type="tel" id="businessPhone" placeholder="Enter Business Phone">
+
+                <label for="businessAddress">Business Address</label>
+                <input type="textarea" id="businessAddress" placeholder="Enter Business Address">
+
+            </section>
+
+            <section class="card">
+                <h2>Customer Details</h2>
+
+                <label for="customerName">Customer Name</label>
+                <input type="text" id="customerName" placeholder="Enter Customer Name">
+
+                <label for="customerPhone">Customer Phone</label>
+                <input type="tel" id="customerName" placeholder="Enter Customer Phone">
+
+                <label for="customerAddress">Customer Address</label>
+                <input type="textarea" id="customerAddress" placeholder="Enter Customer Address">
+
+            </section>
+
+            <section class="card">
+                <h2>Add Products</h2>
+
+                <label for="productName">Product Name</label>
+                <input type="text" id="productName" placeholder="Enter Product Name">
+
+                <label for="quantity">Quantity</label>
+                <input type="number" id="quantity" placeholder="Enter Quantity">
+
+                <label for="price">Price per item (Rs.)</label>
+                <input type="number" id="price" placeholder="Enter Price">
+
+                <button id="addProductBtn">Add Product</button>
+
+            </section>
+        </div>
+        <div class="right-column">
+            <section class="card">
+                <h2>Invoice</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoiceItems">
+
+                    </tbody>
+                </table>
+            </section>
+
+            <section class="card">
+                <h2>Bill Summary</h2>
+
+                <p>
+                    Subtotal: Rs.
+                    <span id="subtotal">0.00</span>
+                </p>
+
+                <label for="discount">Discount (%)</label>
+                <input type="number" id="discount" value="0" min="0" max="100">
+
+                <h3>
+                    Final Amount: Rs.
+                    <span id="finalTotal">0.00</span>
+                </h3>
+
+                <button id="printBtn">Print Invoice</button>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
+
 </html>
