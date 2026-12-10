@@ -60,7 +60,7 @@
                 <label for="price">Price per item (Rs.)</label>
                 <input type="number" id="price" class="form-control" placeholder="Enter Price">
 
-                <button id="addProductBtn" class="btn-btn-primary">Add Product</button>
+                <button type="button" id="addProductBtn" class="btn btn-primary w-100">Add Product</button>
 
             </section>
         </div>
@@ -68,7 +68,7 @@
             <section class="card p-3 mb-3 shadow-sm">
                 <h2>Invoice</h2>
 
-                <table>
+                <table class="table table-bordered table-hover">
                     <thead>
                         <tr>
                             <th>Product</th>
@@ -96,10 +96,10 @@
 
                 <h3>
                     Final Amount: Rs.
-                    <span id="finalTotal">0.00</span>
+                    <strong class="text-success fs-4">0.00</strong>
                 </h3>
 
-                <button id="printBtn" class="btn-btn-success">Print Invoice</button>
+                <button type="button" id="printBtn" class="btn btn-success w-100">Print Invoice</button>
             </section>
         </div>
     </div>
