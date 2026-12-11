@@ -60,6 +60,7 @@
                 <label for="price">Price per item (Rs.)</label>
                 <input type="number" id="price" class="form-control" placeholder="Enter Price">
 
+                <p id="productError" class="text-danger"></p>
                 <button type="button" id="addProductBtn" class="btn btn-primary w-100">Add Product</button>
 
             </section>
@@ -75,10 +76,13 @@
                             <th>Quantity</th>
                             <th>Price</th>
                             <th>Total</th>
+                            <th>Action</th>
                         </tr>
                     </thead>
                     <tbody id="invoiceItems">
-
+                        <tr id="noProducts">
+                            <td colspan="5" class="text-center text-muted">No products added yet</td>
+                        </tr>
                     </tbody>
                 </table>
             </section>
