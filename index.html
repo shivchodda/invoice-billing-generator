@@ -93,13 +93,18 @@
 
                 <label for="discount">Discount (%)</label>
                 <input type="number" id="discount" value="0" min="0" max="100">
+                <p>
+                    Discount Amount: Rs.
+                    <span id="discountAmount">0.00</span>
+                </p>
 
                 <h3>
                     Final Amount: Rs.
-                    <strong class="text-success fs-4">0.00</strong>
+                    <strong class="text-success fs-4" id="finalTotal">0.00</strong>
                 </h3>
 
                 <button type="button" id="printBtn" class="btn btn-success w-100">Print Invoice</button>
+                <button type="button" id="newInvoiceBtn" class="btn w-100">New Invoice</button>
             </section>
         </div>
     </div>

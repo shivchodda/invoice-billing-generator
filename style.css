@@ -53,6 +53,7 @@ label{
 .btn-primary{
     background-color: teal;
     border-color: teal;
+    margin-top: 10px;
 }
 .btn-primary:hover{
     background-color: darkslategray;
@@ -66,6 +67,16 @@ label{
     background-color: teal;
     border-color: teal;
 }
+#newInvoiceBtn{
+    margin-top: 10px;
+    background-color: beige;
+    border: 1px solid teal;
+    color: teal;
+}
+#newInvoiceBtn:hover{
+    background-color: teal;
+    color: white;
+}
 .table{
     background-color: white;
     font-size: 14px;
@@ -73,6 +84,9 @@ label{
 .table th{
     background-color: darkslategray;
     color: white;
+    font-weight: 600;
+}
+#discountAmount{
     font-weight: 600;
 }
 #finalTotal{
