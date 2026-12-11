@@ -1,9 +1,90 @@
 body{
-    background-color: rgb(244, 246, 249);
-    font-family: Arial, sans-serif;
+    background-color: rgb(245, 243, 239);
+    font-family: "Segoe UI", sans-serif;
 }
 header{
-    background-color: rgb(20, 45, 78);
+    background-color: rgb(40, 85, 78);
     color: white;
-    padding: 25px;
+    padding: 20px;
+    text-align: center;
+}
+header h1{
+    font-size: 30px;
+    font-weight: 600; 
+    margin-bottom: 8px;
+}
+header p{
+    font-size: 15px;
+    font-weight: 400;
+}
+.card{
+    background-color: white;
+    border: 1px solid beige;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+.card h2{
+    font-size: 20px;
+    font-weight: 600;
+    color: darkslategray;
+    margin-bottom: 18px;
+}
+label{
+    font-size: 14px;
+    font-weight: 500;
+    color: dimgray;
+    margin-bottom: 6px;
+}
+.form-control{
+    border: 1px solid gray;
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 14px;
+}
+.form-control:focus{
+    border-color: teal;
+    box-shadow: 0 0 0 2px rgba(40, 85, 78, 0.15);
+}
+.btn{
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-weight: 500;
+}
+.btn-primary{
+    background-color: teal;
+    border-color: teal;
+}
+.btn-primary:hover{
+    background-color: darkslategray;
+    border-color: darkslategray;
+}
+.btn-success{
+    background-color: darkslategray;
+    border-color: darkslategray;
+}
+.btn-success:hover{
+    background-color: teal;
+    border-color: teal;
+}
+.table{
+    background-color: white;
+    font-size: 14px;
+}
+.table th{
+    background-color: darkslategray;
+    color: white;
+    font-weight: 600;
+}
+#finalTotal{
+    color: teal;
+    font-size: 24px;
+    font-weight: 700;
+}
+@media (max-width: 768px){
+    header h1{
+        font-size: 24px;
+    }
+    .card{
+        margin-bottom: 15px;
+    }
 }
