@@ -30,10 +30,20 @@ const priceCell = document.createElement("td");
 const totalCell = document.createElement("td");
 const actionCell = document.createElement("td");
 
+const removeBtn = document.createElement("button");
+removeBtn.textContent = "Remove";
+removeBtn.classList.add("btn", "btn-danger", "btn-sm", "py-0", "px-1");
+
 productCell.textContent = name;
 qtyCell.textContent = productQty;
 priceCell.textContent = productCost.toFixed(2);
 totalCell.textContent = total.toFixed(2);
+actionCell.appendChild(removeBtn);
+
+removeBtn.addEventListener("click", function(){
+    row.remove();
+});
+
 
 row.appendChild(productCell);
 row.appendChild(qtyCell);
