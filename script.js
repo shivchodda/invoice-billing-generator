@@ -6,6 +6,22 @@ const productError = document.getElementById("productError");
 const addProductBtn = document.getElementById("addProductBtn");
 const invoiceItems = document.getElementById("invoiceItems");
 const subtotal = document.getElementById("subtotal");
+const discount = document.getElementById("discount");
+const discountAmount = document.getElementById("discountAmount");
+const finalTotal = document.getElementById("finalTotal");
+
+const invoiceNo = document.getElementById("invoiceNo");
+const invoiceDate = document.getElementById("invoiceDate");
+
+const currentDate = new Date();
+const formattedDate = currentDate.getFullYear() + "-" +
+String(currentDate.getMonth() + 1).padStart(2, "0") + "-" +
+String(currentDate.getDate()).padStart(2, "0");
+
+invoiceDate.value = formattedDate;
+
+let invoiceCount = "1";
+invoiceNo.textContent = "INV-" + String(invoiceCount).padStart(3, "0");
 
 function  calculateSubtotal(){
     let subtotalValue = 0;
@@ -18,7 +34,23 @@ function  calculateSubtotal(){
         }
     }
     subtotal.textContent = subtotalValue.toFixed(2);
+    calculateDiscount();
 }
+
+function calculateDiscount(){
+    const subtotalValue = Number(subtotal.textContent);
+    const discountValue = Number(discount.value);
+
+    const discountTotal = (subtotalValue * discountValue) / 100;
+    const finalAmount = subtotalValue - discountTotal;
+
+    discountAmount.textContent = discountTotal.toFixed(2);
+    finalTotal.textContent = finalAmount.toFixed(2);
+}
+
+discount.addEventListener("input", function(){
+    calculateDiscount();
+});
 
 addProductBtn.addEventListener("click", function(){
     const name = productName.value;
