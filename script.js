@@ -5,6 +5,20 @@ const price = document.getElementById("price");
 const productError = document.getElementById("productError");
 const addProductBtn = document.getElementById("addProductBtn");
 const invoiceItems = document.getElementById("invoiceItems");
+const subtotal = document.getElementById("subtotal");
+
+function  calculateSubtotal(){
+    let subtotalValue = 0;
+
+    const allRows = invoiceItems.querySelectorAll("tr");
+
+    for(let item of allRows){
+        if(item.id !== "noProducts"){
+        subtotalValue += Number(item.cells[3].textContent);
+        }
+    }
+    subtotal.textContent = subtotalValue.toFixed(2);
+}
 
 addProductBtn.addEventListener("click", function(){
     const name = productName.value;
@@ -69,6 +83,7 @@ increaseBtn.addEventListener("click", function(){
     const currentQty = Number(qtyText.textContent);
     qtyText.textContent = currentQty + 1;
     totalCell.textContent = (productCost * (currentQty + 1)).toFixed(2);
+    calculateSubtotal();
 });
 
 decreaseBtn.addEventListener("click", function(){
@@ -77,6 +92,7 @@ decreaseBtn.addEventListener("click", function(){
     if(currentQty > 1){
         qtyText.textContent = currentQty - 1;
         totalCell.textContent = (productCost* (currentQty - 1)).toFixed(2);
+        calculateSubtotal();
     }
 });
 
@@ -84,6 +100,7 @@ actionCell.appendChild(removeBtn);
 
 removeBtn.addEventListener("click", function(){
     row.remove();
+    calculateSubtotal();
 });
 
 
@@ -94,6 +111,8 @@ row.appendChild(totalCell);
 row.appendChild(actionCell);
 
 invoiceItems.appendChild(row);
+
+calculateSubtotal();
 
 productName.value = "";
 quantity.value = "";
