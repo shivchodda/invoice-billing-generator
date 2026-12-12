@@ -17,6 +17,17 @@ addProductBtn.addEventListener("click", function(){
     }
     productError.textContent = "";
 
+    const existingProducts = invoiceItems.querySelectorAll("tr");
+
+    for(let item of existingProducts){
+        const existingName = item.cells[0].textContent.trim().toLowerCase();
+        
+        if(existingName === name.trim().toLowerCase()){
+            productError.textContent = "This product has already been added.";
+            return;
+        }
+    }
+
 const productQty = Number(qty);
 const productCost = Number(productPrice);
 
@@ -34,10 +45,41 @@ const removeBtn = document.createElement("button");
 removeBtn.textContent = "Remove";
 removeBtn.classList.add("btn", "btn-danger", "btn-sm", "py-0", "px-1");
 
+const decreaseBtn = document.createElement("button");
+decreaseBtn.textContent = "-";
+decreaseBtn.classList.add("btn", "btn-outline-secondary", "btn-sm", "py-0", "px-2");
+
+const increaseBtn = document.createElement("button");
+increaseBtn.textContent = "+";
+increaseBtn.classList.add("btn", "btn-outline-secondary", "btn-sm", "py-0", "px-2");
+
+const qtyText = document.createElement("span");
+qtyText.textContent = productQty;
+qtyText.classList.add("mx-2");
+
 productCell.textContent = name;
-qtyCell.textContent = productQty;
 priceCell.textContent = productCost.toFixed(2);
 totalCell.textContent = total.toFixed(2);
+
+qtyCell.appendChild(decreaseBtn);
+qtyCell.appendChild(qtyText);
+qtyCell.appendChild(increaseBtn);
+
+increaseBtn.addEventListener("click", function(){
+    const currentQty = Number(qtyText.textContent);
+    qtyText.textContent = currentQty + 1;
+    totalCell.textContent = (productCost * (currentQty + 1)).toFixed(2);
+});
+
+decreaseBtn.addEventListener("click", function(){
+    const currentQty = Number(qtyText.textContent);
+    
+    if(currentQty > 1){
+        qtyText.textContent = currentQty - 1;
+        totalCell.textContent = (productCost* (currentQty - 1)).toFixed(2);
+    }
+});
+
 actionCell.appendChild(removeBtn);
 
 removeBtn.addEventListener("click", function(){
@@ -52,6 +94,10 @@ row.appendChild(totalCell);
 row.appendChild(actionCell);
 
 invoiceItems.appendChild(row);
+
+productName.value = "";
+quantity.value = "";
+price.value = "";
 
 const noProducts = document.getElementById("noProducts");
 
