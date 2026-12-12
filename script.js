@@ -10,6 +10,16 @@ const discount = document.getElementById("discount");
 const discountAmount = document.getElementById("discountAmount");
 const finalTotal = document.getElementById("finalTotal");
 
+const newInvoiceBtn = document.getElementById("newInvoiceBtn");
+
+const businessName = document.getElementById("businessName");
+const businessPhone = document.getElementById("businessPhone");
+const businessAddress = document.getElementById("businessAddress");
+
+const customerName = document.getElementById("customerName");
+const customerPhone = document.getElementById("customerPhone");
+const customerAddress = document.getElementById("customerAddress");
+
 const invoiceNo = document.getElementById("invoiceNo");
 const invoiceDate = document.getElementById("invoiceDate");
 
@@ -20,7 +30,7 @@ String(currentDate.getDate()).padStart(2, "0");
 
 invoiceDate.value = formattedDate;
 
-let invoiceCount = "1";
+let invoiceCount = 1;
 invoiceNo.textContent = "INV-" + String(invoiceCount).padStart(3, "0");
 
 function  calculateSubtotal(){
@@ -156,3 +166,37 @@ if(noProducts){
     noProducts.remove();
 }
 });
+
+newInvoiceBtn.addEventListener("click", function(){
+    const reset = confirm("Are you sure, you want to start a new invoice?");
+
+    if(reset){
+        invoiceItems.innerHTML = `
+        <tr id="noProducts">
+        <td colspan="5" class="text-center text-muted">No products added yet</td>
+        </tr>`;
+
+        discount.value = 0;
+        subtotal.textContent = "0.00";
+        discountAmount.textContent = "0.00";
+        finalTotal.textContent = "0.00";
+
+        businessName.value = "";
+        businessPhone.value = "";
+        businessAddress.value = "";
+
+        customerName.value = "";
+        customerPhone.value = "";
+        customerAddress.value = "";
+
+        productName.value = "";
+        quantity.value = "";
+        price.value = "";
+        productError.textContent = "";
+
+        invoiceDate.value = formattedDate;
+
+        invoiceCount++;
+        invoiceNo.textContent = "INV-" + String(invoiceCount).padStart(3, "0");
+    }
+})
