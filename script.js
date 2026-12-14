@@ -2,6 +2,7 @@ const productName = document.getElementById("productName");
 const quantity = document.getElementById("quantity");
 const price = document.getElementById("price");
 
+const printError = document.getElementById("printError");
 const productError = document.getElementById("productError");
 const addProductBtn = document.getElementById("addProductBtn");
 const invoiceItems = document.getElementById("invoiceItems");
@@ -63,6 +64,11 @@ function  calculateSubtotal(){
 function showProductMessage(message, type){
     productError.textContent = message;
     productError.className = "alert py-2 alert-" + type;
+}
+
+function showPrintMessage(message, type){
+    printError.innerHTML = message;
+    printError.className = "alert alert-danger py-2";
 }
 
 function calculateDiscount(){
@@ -218,6 +224,8 @@ newInvoiceBtn.addEventListener("click", function(){
         discountAmount.textContent = "0.00";
         finalTotal.textContent = "0.00";
 
+        calculateDiscount();
+
         businessName.value = "";
         businessPhone.value = "";
         businessAddress.value = "";
@@ -231,6 +239,10 @@ newInvoiceBtn.addEventListener("click", function(){
         price.value = "";
         productError.textContent = "";
         productError.className = "alert py-2 d-none";
+        printError.textContent = "";
+        printError.className = "alert py-2 d-none";
+
+
 
         invoiceDate.value = formattedDate;
         updateReceiptDate();
@@ -241,6 +253,39 @@ newInvoiceBtn.addEventListener("click", function(){
 });
 
 printBtn.addEventListener("click", function(){
+    console.log("print button clicked");
+    
+    let errors = [];
+
+    console.log("Business:", businessName.value, businessPhone.value, businessAddress.value);
+console.log("Customer:", customerName.value, customerPhone.value, customerAddress.value);
+console.log("Products:", invoiceItems.querySelectorAll("tr:not(#noProducts)").length);
+
+    if(businessName.value.trim() === "" ||
+        businessPhone.value.trim() === "" ||
+        businessAddress.value.trim() === "") {
+            errors.push("- Fill in complete business detail.");
+        }
+
+    if(customerName.value.trim() === "" ||
+        customerPhone.value.trim() === "" ||
+        customerAddress.value.trim() === "") {
+           errors.push("- Fill in complete customer detail.");
+        }
+
+    if(invoiceItems.querySelectorAll("tr:not(#noProducts)").length === 0){
+        errors.push("- Add at least one product.");
+    }
+
+    if(errors.length > 0){
+        errors.unshift("Please fix these before printing:");
+        showPrintMessage(errors.join("<br>"));
+        return;
+    }
+
+    printError.textContent = "";
+    printError.className = "alert py-2 d-none";
+
     window.print();
 });
 

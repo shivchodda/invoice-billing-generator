@@ -247,4 +247,8 @@ label{
 #productError{
     margin-top: 15px;
     margin-bottom: 5px;
+    font-size: 14px;
+}
+#printError{
+    font-size: 14px;
 }
