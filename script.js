@@ -12,6 +12,16 @@ const finalTotal = document.getElementById("finalTotal");
 
 const newInvoiceBtn = document.getElementById("newInvoiceBtn");
 
+const receiptBusinessName = document.getElementById("receiptBusinessName");
+const receiptBusinessPhone = document.getElementById("receiptBusinessPhone");
+const receiptBusinessAddress = document.getElementById("receiptBusinessAddress");
+
+const receiptCustomerName = document.getElementById("receiptCustomerName");
+const receiptCustomerPhone = document.getElementById("receiptCustomerPhone");
+const receiptCustomerAddress = document.getElementById("receiptCustomerAddress");
+
+const receiptDiscount = document.getElementById("receiptDiscount");
+
 const businessName = document.getElementById("businessName");
 const businessPhone = document.getElementById("businessPhone");
 const businessAddress = document.getElementById("businessAddress");
@@ -22,6 +32,7 @@ const customerAddress = document.getElementById("customerAddress");
 
 const invoiceNo = document.getElementById("invoiceNo");
 const invoiceDate = document.getElementById("invoiceDate");
+const receiptDate = document.getElementById("receiptDate");
 
 const currentDate = new Date();
 const formattedDate = currentDate.getFullYear() + "-" +
@@ -29,6 +40,8 @@ String(currentDate.getMonth() + 1).padStart(2, "0") + "-" +
 String(currentDate.getDate()).padStart(2, "0");
 
 invoiceDate.value = formattedDate;
+
+const printBtn = document.getElementById("printBtn");
 
 let invoiceCount = 1;
 invoiceNo.textContent = "INV-" + String(invoiceCount).padStart(3, "0");
@@ -50,6 +63,8 @@ function  calculateSubtotal(){
 function calculateDiscount(){
     const subtotalValue = Number(subtotal.textContent);
     const discountValue = Number(discount.value);
+
+    receiptDiscount.textContent = "Discount (" + discountValue + "%)";
 
     const discountTotal = (subtotalValue * discountValue) / 100;
     const finalAmount = subtotalValue - discountTotal;
@@ -103,11 +118,11 @@ removeBtn.classList.add("btn", "btn-danger", "btn-sm", "py-0", "px-1");
 
 const decreaseBtn = document.createElement("button");
 decreaseBtn.textContent = "-";
-decreaseBtn.classList.add("btn", "btn-outline-secondary", "btn-sm", "py-0", "px-2");
+decreaseBtn.classList.add("btn", "btn-outline-secondary", "btn-sm", "py-0", "px-2", "quantity-btn");
 
 const increaseBtn = document.createElement("button");
 increaseBtn.textContent = "+";
-increaseBtn.classList.add("btn", "btn-outline-secondary", "btn-sm", "py-0", "px-2");
+increaseBtn.classList.add("btn", "btn-outline-secondary", "btn-sm", "py-0", "px-2", "quantity-btn");
 
 const qtyText = document.createElement("span");
 qtyText.textContent = productQty;
@@ -195,8 +210,50 @@ newInvoiceBtn.addEventListener("click", function(){
         productError.textContent = "";
 
         invoiceDate.value = formattedDate;
+        updateReceiptDate();
 
         invoiceCount++;
         invoiceNo.textContent = "INV-" + String(invoiceCount).padStart(3, "0");
     }
-})
+});
+
+printBtn.addEventListener("click", function(){
+    window.print();
+});
+
+businessName.addEventListener("input", function(){
+    receiptBusinessName.textContent = businessName.value;
+});
+
+businessPhone.addEventListener("input", function(){
+    receiptBusinessPhone.textContent = businessPhone.value;
+});
+
+businessAddress.addEventListener("input", function(){
+    receiptBusinessAddress.textContent = businessAddress.value;
+});
+
+customerName.addEventListener("input", function(){
+    receiptCustomerName.textContent = customerName.value;
+});
+
+customerPhone.addEventListener("input", function(){
+    receiptCustomerPhone.textContent = customerPhone.value;
+});
+
+customerAddress.addEventListener("input", function(){
+    receiptCustomerAddress.textContent = customerAddress.value;
+});
+
+function updateReceiptDate(){
+    const date = new Date(invoiceDate.value + "T00:00:00");
+
+    receiptDate.textContent = date.toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+    });
+}
+
+invoiceDate.addEventListener("change", updateReceiptDate);
+updateReceiptDate();

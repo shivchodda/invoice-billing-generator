@@ -102,3 +102,145 @@ label{
         margin-bottom: 15px;
     }
 }
+@media print{
+    header,
+    #left-column,
+    #printBtn,
+    #newInvoiceBtn,
+    th:last-child,
+    td:last-child {
+        display: none !important;
+    }
+    #receiptBusinessName{
+        display: block !important;
+    }
+    #receiptBusinessPhone{
+        display: block !important;
+    }
+    #receiptBusinessAddress{
+        display: block !important;
+    }
+    #receiptCustomerName{
+        display: block !important;
+    }
+    #receiptCustomerPhone{
+        display: block !important;
+    }
+    #receiptCustomerAddress{
+        display: block !important;
+    }
+    #invoiceDate{
+        display: none !important;
+    }
+    #receiptDate{
+        display: inline !important;
+    }
+    .receipt-header{
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-bottom: 2px solid rgb(40, 85, 78);
+        padding-bottom: 12px;
+        margin-bottom: 20px;
+    }
+    .receipt-title{
+        text-align: right;
+    }
+    .billed-to{
+        margin-top: 25px;
+        margin-bottom: 20px;
+        max-width: 55%;
+    }
+    .billed-to h3{
+        font-size: 16px;
+        font-weight: bold;
+        margin-bottom: 8px;
+    }
+    .receipt-header p,
+    .receipt-title p,
+    .billed-to p{
+        margin: 1px;
+        overflow-wrap: break-word;
+    }
+    table thead th{
+        background-color: rgb(40, 85, 78);
+        color: white !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    .receipt-footer{
+        text-align: center;
+        margin-top: 30px;
+        font-size: 13px;
+        font-style: italic;
+        display: block !important;
+    }
+    .bill-summary{
+        width: 55%;
+        margin-left: auto;
+        margin-top: 20px;
+        border: none !important;
+        box-shadow: none !important;
+    }
+    .bill-summary h3{
+        font-size: 18px;
+        margin-bottom: 12px;
+        display: flex;
+        justify-content: space-between;
+    }
+    .bill-summary p {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+    }
+    label[for="discount"],
+    #discount{
+        display: none !important;
+    }
+    .container{
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 10px !important;
+    }
+    .row{
+        display: block !important;
+    }
+    #right-column{
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: none !important;
+    }
+    .quantity-btn{
+        display: none !important;
+    }
+    
+    .receipt-header > div:first-child{
+        max-width: 55%;
+        overflow-wrap: break-word;
+    }
+}
+#receiptBusinessName{
+    display: none;
+}
+#receiptBusinessPhone{
+    display: none;
+}
+#receiptBusinessAddress{
+    display: none;
+}
+#receiptCustomerName{
+    display: none;
+}
+#receiptCustomerPhone{
+    display: none;
+}
+#receiptCustomerAddress{
+    display: none;
+}
+#receiptDate{
+    display:none;
+}
+.receipt-footer{
+    display: none;
+}

@@ -18,104 +18,130 @@
 
     <div class="container my-4">
         <div class="row">
-        <div class="col-md-7">
+            <div class="col-md-7" id="left-column">
 
-            <section class="card p-3 mb-3 shadow-sm">
-                <h2>Business Details</h2>
+                <section class="card p-3 mb-3 shadow-sm">
+                    <h2>Business Details</h2>
 
-                <label for="businessName">Business Name</label>
-                <input type="text" id="businessName" class="form-control" placeholder="Enter Business Name">
+                    <label for="businessName">Business Name</label>
+                    <input type="text" id="businessName" class="form-control" placeholder="Enter Business Name">
 
-                <label for="businessPhone">Business Phone</label>
-                <input type="tel" id="businessPhone" class="form-control" placeholder="Enter Business Phone">
+                    <label for="businessPhone">Business Phone</label>
+                    <input type="tel" id="businessPhone" class="form-control" placeholder="Enter Business Phone">
 
-                <label for="businessAddress">Business Address</label>
-                <input type="textarea" id="businessAddress" class="form-control" placeholder="Enter Business Address">
+                    <label for="businessAddress">Business Address</label>
+                    <input type="textarea" id="businessAddress" class="form-control"
+                        placeholder="Enter Business Address">
 
-            </section>
+                </section>
 
-            <section class="card p-3 mb-3 shadow-sm">
-                <h2>Customer Details</h2>
+                <section class="card p-3 mb-3 shadow-sm">
+                    <h2>Customer Details</h2>
 
-                <label for="customerName">Customer Name</label>
-                <input type="text" id="customerName" class="form-control" placeholder="Enter Customer Name">
+                    <label for="customerName">Customer Name</label>
+                    <input type="text" id="customerName" class="form-control" placeholder="Enter Customer Name">
 
-                <label for="customerPhone">Customer Phone</label>
-                <input type="tel" id="customerPhone" class="form-control" placeholder="Enter Customer Phone">
+                    <label for="customerPhone">Customer Phone</label>
+                    <input type="tel" id="customerPhone" class="form-control" placeholder="Enter Customer Phone">
 
-                <label for="customerAddress">Customer Address</label>
-                <input type="textarea" id="customerAddress" class="form-control" placeholder="Enter Customer Address">
+                    <label for="customerAddress">Customer Address</label>
+                    <input type="textarea" id="customerAddress" class="form-control"
+                        placeholder="Enter Customer Address">
 
-            </section>
+                </section>
 
-            <section class="card p-3 mb-3 shadow-sm">
-                <h2>Add Products</h2>
+                <section class="card p-3 mb-3 shadow-sm">
+                    <h2>Add Products</h2>
 
-                <label for="productName">Product Name</label>
-                <input type="text" id="productName" class="form-control" placeholder="Enter Product Name">
+                    <label for="productName">Product Name</label>
+                    <input type="text" id="productName" class="form-control" placeholder="e.g. Notebook">
 
-                <label for="quantity">Quantity</label>
-                <input type="number" id="quantity" class="form-control" placeholder="Enter Quantity">
+                    <label for="quantity">Quantity</label>
+                    <input type="number" id="quantity" class="form-control" placeholder="1"
+                    min="1" step="1">
 
-                <label for="price">Price per item (Rs.)</label>
-                <input type="number" id="price" class="form-control" placeholder="Enter Price">
+                    <label for="price">Price per item (Rs.)</label>
+                    <input type="number" id="price" class="form-control" placeholder="0.00"
+                    min="0.01" step="0.01">
 
-                <p id="productError" class="text-danger"></p>
-                <button type="button" id="addProductBtn" class="btn btn-primary w-100">Add Product</button>
+                    <p id="productError" class="text-danger"></p>
+                    <button type="button" id="addProductBtn" class="btn btn-primary w-100">Add Product</button>
 
-            </section>
+                </section>
+            </div>
+            <div class="col-md-5" id="right-column">
+                <section class="card p-3 mb-3 shadow-sm">
+
+                    <div class="receipt-header">
+                        <div>
+                            <h2 id="receiptBusinessName"></h2>
+                            <p id="receiptBusinessPhone"></p>
+                            <p id="receiptBusinessAddress"></p>
+                        </div>
+
+                        <div class="receipt-title">
+                            <h1>Invoice</h1>
+                            <p>Invoice No: <span id="invoiceNo"></span></p>
+                            <p>Date: <input type="date" id="invoiceDate">
+                                <span id="receiptDate"></span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="billed-to">
+                        <h3>Billed to</h3>
+                        <p id="receiptCustomerName"></p>
+                        <p id="receiptCustomerPhone"></p>
+                        <p id="receiptCustomerAddress"></p>
+                    </div>
+
+                    <table class="table table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                                <th>Price</th>
+                                <th>Total</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="invoiceItems">
+                            <tr id="noProducts">
+                                <td colspan="5" class="text-center text-muted">No products added yet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section class="card p-3 mb-3 shadow-sm bill-summary">
+                    <h2>Bill Summary</h2>
+
+                    <p>
+                        Subtotal:
+                        <span>Rs. <span id="subtotal">0.00</span></span>
+                    </p>
+
+                    <label for="discount">Discount (%)</label>
+                    <input type="number" id="discount" value="0" min="0" max="100">
+
+                    <p>
+                    <span id="receiptDiscount"></span>
+                    <span>Rs. <span id="discountAmount">0.00</span></span>
+                    </p>
+
+                    <h3 class="final-amount">
+                        Final Amount:
+                        <span>Rs. <strong class="text-success fs-4" id="finalTotal">0.00</strong></span>
+                    </h3>
+
+                    <button type="button" id="printBtn" class="btn btn-success w-100">Print Invoice</button>
+                    <button type="button" id="newInvoiceBtn" class="btn w-100">New Invoice</button>
+                </section>
+                <p class="receipt-footer">Thank you for your business!</p>
+            </div>
         </div>
-        <div class="col-md-5">
-            <section class="card p-3 mb-3 shadow-sm">
-                <h2>Invoice</h2>
-                <p>Invoice No: <span id="invoiceNo"></span></p>
-                <p>Date: <input type="date" id="invoiceDate"></span></p>
 
-                <table class="table table-bordered table-hover">
-                    <thead>
-                        <tr>
-                            <th>Product</th>
-                            <th>Quantity</th>
-                            <th>Price</th>
-                            <th>Total</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody id="invoiceItems">
-                        <tr id="noProducts">
-                            <td colspan="5" class="text-center text-muted">No products added yet</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </section>
-
-            <section class="card p-3 mb-3 shadow-sm">
-                <h2>Bill Summary</h2>
-
-                <p>
-                    Subtotal: Rs.
-                    <span id="subtotal">0.00</span>
-                </p>
-
-                <label for="discount">Discount (%)</label>
-                <input type="number" id="discount" value="0" min="0" max="100">
-                <p>
-                    Discount Amount: Rs.
-                    <span id="discountAmount">0.00</span>
-                </p>
-
-                <h3>
-                    Final Amount: Rs.
-                    <strong class="text-success fs-4" id="finalTotal">0.00</strong>
-                </h3>
-
-                <button type="button" id="printBtn" class="btn btn-success w-100">Print Invoice</button>
-                <button type="button" id="newInvoiceBtn" class="btn w-100">New Invoice</button>
-            </section>
-        </div>
-    </div>
-
-    <script src="script.js"></script>
+        <script src="script.js"></script>
 </body>
 
 </html>
