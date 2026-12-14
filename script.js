@@ -60,6 +60,11 @@ function  calculateSubtotal(){
     calculateDiscount();
 }
 
+function showProductMessage(message, type){
+    productError.textContent = message;
+    productError.className = "alert py-2 alert-" + type;
+}
+
 function calculateDiscount(){
     const subtotalValue = Number(subtotal.textContent);
     const discountValue = Number(discount.value);
@@ -82,11 +87,26 @@ addProductBtn.addEventListener("click", function(){
     const qty = quantity.value;
     const productPrice = price.value;
 
-    if(name === "" || qty === "" || productPrice === ""){
-        productError.textContent = "Please fill in all product details.";
+    if(name.trim() === ""){
+        showProductMessage("Please enter the product name.", "danger");
         return;
     }
-    productError.textContent = "";
+    if(qty === ""){
+        showProductMessage("Please enter the quantity.", "danger");
+        return;
+    }
+    if(!Number.isInteger(Number(qty)) || Number(qty) < 1){
+        showProductMessage("Quantity must be a whole number of at least 1.", "danger");
+        return;
+    }
+    if(productPrice === ""){
+        showProductMessage("Please enter the price.", "danger");
+        return;
+    }
+    if(!Number.isFinite(Number(productPrice)) || Number(productPrice) <= 0){
+        showProductMessage("Price must be greater than 0.", "danger");
+        return;
+    }
 
     const existingProducts = invoiceItems.querySelectorAll("tr");
 
@@ -94,7 +114,7 @@ addProductBtn.addEventListener("click", function(){
         const existingName = item.cells[0].textContent.trim().toLowerCase();
         
         if(existingName === name.trim().toLowerCase()){
-            productError.textContent = "This product has already been added.";
+            showProductMessage(name.trim() + " is already added in the invoice.", "danger");
             return;
         }
     }
@@ -171,6 +191,8 @@ invoiceItems.appendChild(row);
 
 calculateSubtotal();
 
+showProductMessage(name.trim() + " added to the invoice.", "success");
+
 productName.value = "";
 quantity.value = "";
 price.value = "";
@@ -208,6 +230,7 @@ newInvoiceBtn.addEventListener("click", function(){
         quantity.value = "";
         price.value = "";
         productError.textContent = "";
+        productError.className = "alert py-2 d-none";
 
         invoiceDate.value = formattedDate;
         updateReceiptDate();

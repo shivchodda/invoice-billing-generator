@@ -244,3 +244,7 @@ label{
 .receipt-footer{
     display: none;
 }
+#productError{
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
