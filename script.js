@@ -10,6 +10,9 @@ const subtotal = document.getElementById("subtotal");
 const discount = document.getElementById("discount");
 const discountAmount = document.getElementById("discountAmount");
 const finalTotal = document.getElementById("finalTotal");
+const receiptDiscountAmount = document.getElementById("receiptDiscountAmount");
+const receiptDiscount = document.getElementById("receiptDiscount");
+
 
 const newInvoiceBtn = document.getElementById("newInvoiceBtn");
 
@@ -20,8 +23,6 @@ const receiptBusinessAddress = document.getElementById("receiptBusinessAddress")
 const receiptCustomerName = document.getElementById("receiptCustomerName");
 const receiptCustomerPhone = document.getElementById("receiptCustomerPhone");
 const receiptCustomerAddress = document.getElementById("receiptCustomerAddress");
-
-const receiptDiscount = document.getElementById("receiptDiscount");
 
 const businessName = document.getElementById("businessName");
 const businessPhone = document.getElementById("businessPhone");
@@ -57,6 +58,7 @@ function  calculateSubtotal(){
         subtotalValue += Number(item.cells[3].textContent);
         }
     }
+
     subtotal.textContent = subtotalValue.toFixed(2);
     calculateDiscount();
 }
@@ -75,16 +77,26 @@ function calculateDiscount(){
     const subtotalValue = Number(subtotal.textContent);
     const discountValue = Number(discount.value);
 
-    receiptDiscount.textContent = "Discount (" + discountValue + "%)";
-
     const discountTotal = (subtotalValue * discountValue) / 100;
     const finalAmount = subtotalValue - discountTotal;
 
     discountAmount.textContent = discountTotal.toFixed(2);
     finalTotal.textContent = finalAmount.toFixed(2);
+
+    receiptDiscount.textContent = "Discount (" + discountValue + "%):";
+    receiptDiscountAmount.textContent = discountTotal.toFixed(2);
 }
 
 discount.addEventListener("input", function(){
+    
+   if(Number(discount.value) > 100){
+    discount.value = 100;
+   } 
+
+   if(Number(discount.value) < 0){
+    discount.value = 0;
+   }
+    
     calculateDiscount();
 });
 
@@ -140,7 +152,7 @@ const actionCell = document.createElement("td");
 
 const removeBtn = document.createElement("button");
 removeBtn.textContent = "Remove";
-removeBtn.classList.add("btn", "btn-danger", "btn-sm", "py-0", "px-1");
+removeBtn.classList.add("btn", "remove-btn", "btn-sm", "py-0", "px-1");
 
 const decreaseBtn = document.createElement("button");
 decreaseBtn.textContent = "-";
@@ -183,6 +195,13 @@ actionCell.appendChild(removeBtn);
 
 removeBtn.addEventListener("click", function(){
     row.remove();
+
+    if(invoiceItems.querySelectorAll("tr:not(#noProducts)").length === 0){
+        invoiceItems.innerHTML = `
+        <tr id="noProducts">
+            <td colspan="5" class= "text-center text-muted">No products added yet</td> 
+        </tr> `
+    }
     calculateSubtotal();
 });
 
@@ -256,10 +275,6 @@ printBtn.addEventListener("click", function(){
     console.log("print button clicked");
     
     let errors = [];
-
-    console.log("Business:", businessName.value, businessPhone.value, businessAddress.value);
-console.log("Customer:", customerName.value, customerPhone.value, customerAddress.value);
-console.log("Products:", invoiceItems.querySelectorAll("tr:not(#noProducts)").length);
 
     if(businessName.value.trim() === "" ||
         businessPhone.value.trim() === "" ||

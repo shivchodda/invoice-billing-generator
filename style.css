@@ -1,6 +1,6 @@
 body{
     background-color: rgb(245, 243, 239);
-    font-family: "Segoe UI", sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
 }
 header{
     background-color: rgb(40, 85, 78);
@@ -139,9 +139,12 @@ label{
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
+        border-top: 10px solid rgb(40, 85, 78);
         border-bottom: 2px solid rgb(40, 85, 78);
         padding-bottom: 12px;
         margin-bottom: 20px;
+        border-radius: 15px;
+        
     }
     .receipt-title{
         text-align: right;
@@ -150,6 +153,7 @@ label{
         margin-top: 25px;
         margin-bottom: 20px;
         max-width: 55%;
+        display: block !important;
     }
     .billed-to h3{
         font-size: 16px;
@@ -188,9 +192,7 @@ label{
         display: flex;
         justify-content: space-between;
     }
-    .bill-summary p {
-        display: flex;
-        justify-content: space-between;
+    .bill-summary > div {
         margin-bottom: 8px;
     }
     label[for="discount"],
@@ -219,6 +221,9 @@ label{
         max-width: 55%;
         overflow-wrap: break-word;
     }
+    #webDiscountRow{
+        display: none !important;
+    }
 }
 #receiptBusinessName{
     display: none;
@@ -227,15 +232,6 @@ label{
     display: none;
 }
 #receiptBusinessAddress{
-    display: none;
-}
-#receiptCustomerName{
-    display: none;
-}
-#receiptCustomerPhone{
-    display: none;
-}
-#receiptCustomerAddress{
     display: none;
 }
 #receiptDate{
@@ -251,4 +247,40 @@ label{
 }
 #printError{
     font-size: 14px;
+}
+#discount{
+    width: 65px;
+}
+.billed-to{
+    display: none;
+}
+.receipt-title p{
+    text-align: right;
+    
+}
+.remove-btn{
+    background-color: white;
+    color: rgb(220, 53, 69);
+    border: 1px solid rgb(220, 53, 69);
+}
+.remove-btn:hover{
+    background-color: rgb(220, 53, 69);
+    color: white;
+}
+.bill-summary > div{
+    border-bottom: 1px solid #dee2e6;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+}
+.bill-summary h3{
+    border-top: 2px solid rgb(40, 85, 78);
+    padding-top: 12px;
+}
+#receiptDiscountRow{
+    display: none !important;
+}
+@media print{
+    #receiptDiscountRow{
+        display: flex !important;
+    }
 }

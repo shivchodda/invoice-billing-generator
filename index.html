@@ -18,7 +18,7 @@
 
     <div class="container my-4">
         <div class="row">
-            <div class="col-md-7" id="left-column">
+            <div class="col-md-4" id="left-column">
 
                 <section class="card p-3 mb-3 shadow-sm">
                     <h2>Business Details</h2>
@@ -56,20 +56,26 @@
                     <label for="productName">Product Name</label>
                     <input type="text" id="productName" class="form-control" placeholder="e.g. Notebook">
 
-                    <label for="quantity">Quantity</label>
-                    <input type="number" id="quantity" class="form-control" placeholder="1"
-                    min="1" step="1">
+                    <div class="row">
+                        <div class="col-6">
+                            <label for="quantity">Quantity</label>
+                            <input type="number" id="quantity" class="form-control" placeholder="1"
+                            min="1" step="1">
+                        </div>
 
-                    <label for="price">Price per item (Rs.)</label>
-                    <input type="number" id="price" class="form-control" placeholder="0.00"
-                    min="0.01" step="0.01">
+                        <div class="col-6">
+                            <label for="price">Price per item (Rs.)</label>
+                            <input type="number" id="price" class="form-control" placeholder="0.00"
+                            min="0.01" step="0.01">
+                        </div>
+                    </div>
 
                     <p id="productError" class="alert py-2 d-none" role="alert"></p>
                     <button type="button" id="addProductBtn" class="btn btn-primary w-100">Add Product</button>
 
                 </section>
             </div>
-            <div class="col-md-5" id="right-column">
+            <div class="col-md-8" id="right-column">
                 <section class="card p-3 mb-3 shadow-sm">
 
                     <div class="receipt-header">
@@ -116,19 +122,27 @@
                 <section class="card p-3 mb-3 shadow-sm bill-summary">
                     <h2>Bill Summary</h2>
 
-                    <p>
+                    <div class="d-flex justify-content-between align-items-center">
                         Subtotal:
                         <span>Rs. <span id="subtotal">0.00</span></span>
-                    </p>
+                    </div>
 
-                    <label for="discount">Discount (%)</label>
-                    <input type="number" id="discount" value="0" min="0" max="100">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <label for="discount">Discount (%):</label>
+                        <input type="number" id="discount" value="0" min="0" max="100">
+                    </div>
+                    
+                    <div class="d-flex justify-content-between align-items-center" id="webDiscountRow">
+                        <span>Discount Amount:</span>
+                        <span>Rs. <span id="discountAmount">0.00</span></span>
+                    </div>
 
-                    <p>
-                    <span id="receiptDiscount"></span>
-                    <span>Rs. <span id="discountAmount">0.00</span></span>
-                    </p>
-
+                    <div class="d-flex justify-content-between align-items-center" id="receiptDiscountRow">
+                        <span id="receiptDiscount">Discount (0%):</span>
+                        <span>Rs. <span id="receiptDiscountAmount"></span></span>
+                    </div>
+                    
+                    
                     <h3 class="final-amount">
                         Final Amount:
                         <span>Rs. <strong class="text-success fs-4" id="finalTotal">0.00</strong></span>
