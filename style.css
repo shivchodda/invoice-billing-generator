@@ -1,32 +1,25 @@
 body{
-    background-color: rgb(245, 243, 239);
-    font-family: Arial, Helvetica, sans-serif;
+    background-color: rgb(217, 217, 219);
+    font-family: "Segoe UI", Verdana, Geneva, Tahoma, sans-serif;
 }
 header{
-    background-color: rgb(40, 85, 78);
+    background-color: rgb(37, 33, 91);
     color: white;
-    padding: 20px;
-    text-align: center;
 }
-header h1{
-    font-size: 30px;
-    font-weight: 600; 
-    margin-bottom: 8px;
+.brand-logo{
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
 }
-header p{
-    font-size: 15px;
-    font-weight: 400;
-}
-.card{
-    background-color: white;
-    border: 1px solid beige;
-    border-radius: 10px;
-    margin-bottom: 20px;
+header .badge{
+    background-color: rgb(16, 185, 129);
+    color: rgb(37, 33, 91);
+    font-size: 11px;
 }
 .card h2{
     font-size: 20px;
-    font-weight: 600;
-    color: darkslategray;
+    font-weight: 700;
+    color: rgb(37, 33, 91);
     margin-bottom: 18px;
 }
 label{
@@ -34,25 +27,26 @@ label{
     font-weight: 500;
     color: dimgray;
     margin-bottom: 6px;
+    display: block;
 }
 .form-control{
-    border: 1px solid gray;
-    border-radius: 6px;
+    border: 1px solid rgb(203, 213, 225);
+    border-radius: 8px;
     padding: 10px;
     font-size: 14px;
 }
 .form-control:focus{
-    border-color: teal;
-    box-shadow: 0 0 0 2px rgba(40, 85, 78, 0.15);
+    border-color: rgb(55, 48, 163);
+    box-shadow: 0 0 0 3px rgba(55, 48, 163, 0.12);
 }
 .btn{
-    border-radius: 6px;
+    border-radius: 8px;
     padding: 10px 16px;
     font-weight: 500;
 }
 .btn-primary{
-    background-color: teal;
-    border-color: teal;
+    background-color: rgb(55, 48, 163);
+    border-color: rgb(55, 48, 163);
     margin-top: 10px;
 }
 .btn-primary:hover{
@@ -60,21 +54,22 @@ label{
     border-color: darkslategray;
 }
 .btn-success{
-    background-color: darkslategray;
-    border-color: darkslategray;
+    background-color: #2563eb;
+    border-color: #2563eb;
+    color: white;
 }
 .btn-success:hover{
-    background-color: teal;
-    border-color: teal;
+    background-color: rgb(29, 78, 216);
+    border-color: rgb(29, 78, 216);
 }
 #newInvoiceBtn{
     margin-top: 10px;
     background-color: beige;
-    border: 1px solid teal;
-    color: teal;
+    border: 1px solid rgb(55, 48, 163);
+    color: rgb(55, 48, 163);
 }
 #newInvoiceBtn:hover{
-    background-color: teal;
+    background-color: rgb(55, 48, 163);
     color: white;
 }
 .table{
@@ -82,25 +77,18 @@ label{
     font-size: 14px;
 }
 .table th{
-    background-color: darkslategray;
+    background-color: rgb(37, 33, 91);
     color: white;
     font-weight: 600;
+    border-color: rgb(55, 48, 163);
 }
 #discountAmount{
     font-weight: 600;
 }
 #finalTotal{
-    color: teal;
-    font-size: 24px;
+    color: rgb(55, 48, 163);
+    font-size: 26px;
     font-weight: 700;
-}
-@media (max-width: 768px){
-    header h1{
-        font-size: 24px;
-    }
-    .card{
-        margin-bottom: 15px;
-    }
 }
 @media print{
     header,
@@ -272,8 +260,9 @@ label{
     padding-bottom: 8px;
     margin-bottom: 8px;
 }
-.bill-summary h3{
-    border-top: 2px solid rgb(40, 85, 78);
+.final-amount{
+    border-top: 2px solid rgb(55, 48, 163);
+    margin-top: 12px;
     padding-top: 12px;
 }
 #receiptDiscountRow{

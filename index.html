@@ -11,50 +11,56 @@
 </head>
 
 <body>
-    <header>
-        <h1>Invoice &amp Billing Generator</h1>
-        <p>Simple and Efficient billing management</p>
+    <header class="d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3 px-4 py-3 shadow-sm">
+        <div class="d-flex align-items-center gap-2">
+            <img src="logo.png" alt="INVOXA Logo" class="brand-logo">
+            <div>
+                <h1 class="mb-0 fw-bold">INVOXA</h1>
+                <p class="mb-0">Smart Billing. Simple Business.</p>
+            </div>
+        </div>
+        <span class="badge rounded-pill px-3 py-2">INVOICE GENERATOR</span>
     </header>
 
     <div class="container my-4">
         <div class="row">
             <div class="col-md-4" id="left-column">
 
-                <section class="card p-3 mb-3 shadow-sm">
+                <section class="card p-3 mb-3 shadow-sm rounded-4 border-primary border-2">
                     <h2>Business Details</h2>
 
                     <label for="businessName">Business Name</label>
-                    <input type="text" id="businessName" class="form-control" placeholder="Enter Business Name">
+                    <input type="text" id="businessName" class="form-control" placeholder="Enter Business Name" maxlength="60">
 
                     <label for="businessPhone">Business Phone</label>
-                    <input type="tel" id="businessPhone" class="form-control" placeholder="Enter Business Phone">
+                    <input type="tel" id="businessPhone" class="form-control" placeholder="Enter Business Phone" maxlength="15">
 
                     <label for="businessAddress">Business Address</label>
-                    <input type="textarea" id="businessAddress" class="form-control"
-                        placeholder="Enter Business Address">
+                    <input type="text" id="businessAddress" class="form-control"
+                        placeholder="Enter Business Address" maxlength="120">
 
                 </section>
 
-                <section class="card p-3 mb-3 shadow-sm">
+                <section class="card p-3 mb-3 shadow-sm rounded-4 border-primary border-2">
                     <h2>Customer Details</h2>
 
                     <label for="customerName">Customer Name</label>
-                    <input type="text" id="customerName" class="form-control" placeholder="Enter Customer Name">
+                    <input type="text" id="customerName" class="form-control" placeholder="Enter Customer Name" maxlength="60">
 
                     <label for="customerPhone">Customer Phone</label>
-                    <input type="tel" id="customerPhone" class="form-control" placeholder="Enter Customer Phone">
+                    <input type="tel" id="customerPhone" class="form-control" placeholder="Enter Customer Phone" maxlength="15">
 
                     <label for="customerAddress">Customer Address</label>
-                    <input type="textarea" id="customerAddress" class="form-control"
-                        placeholder="Enter Customer Address">
+                    <input type="text" id="customerAddress" class="form-control"
+                        placeholder="Enter Customer Address" maxlength="120">
 
                 </section>
 
-                <section class="card p-3 mb-3 shadow-sm">
+                <section class="card p-3 mb-3 shadow-sm rounded-4 border-primary border-2">
                     <h2>Add Products</h2>
 
                     <label for="productName">Product Name</label>
-                    <input type="text" id="productName" class="form-control" placeholder="e.g. Notebook">
+                    <input type="text" id="productName" class="form-control" placeholder="e.g. Notebook" maxlength="50">
 
                     <div class="row">
                         <div class="col-6">
@@ -71,12 +77,12 @@
                     </div>
 
                     <p id="productError" class="alert py-2 d-none" role="alert"></p>
-                    <button type="button" id="addProductBtn" class="btn btn-primary w-100">Add Product</button>
+                    <button type="button" id="addProductBtn" class="btn btn-primary w-100 py-2 rounded-3 border-2">Add Product</button>
 
                 </section>
             </div>
             <div class="col-md-8" id="right-column">
-                <section class="card p-3 mb-3 shadow-sm">
+                <section class="card p-3 mb-3 shadow-sm rounded-4 border-primary border-2">
 
                     <div class="receipt-header">
                         <div>
@@ -101,7 +107,8 @@
                         <p id="receiptCustomerAddress"></p>
                     </div>
 
-                    <table class="table table-bordered table-hover">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle">
                         <thead>
                             <tr>
                                 <th>Product</th>
@@ -117,9 +124,10 @@
                             </tr>
                         </tbody>
                     </table>
+                </div>
                 </section>
 
-                <section class="card p-3 mb-3 shadow-sm bill-summary">
+                <section class="card p-3 mb-3 shadow-sm rounded-4 border-primary border-2 bill-summary">
                     <h2>Bill Summary</h2>
 
                     <div class="d-flex justify-content-between align-items-center">
@@ -143,9 +151,9 @@
                     </div>
                     
                     
-                    <h3 class="final-amount">
+                    <h3 class="final-amount d-flex justify-content-between align-items-center">
                         Final Amount:
-                        <span>Rs. <strong class="text-success fs-4" id="finalTotal">0.00</strong></span>
+                        <span>Rs. <strong id="finalTotal">0.00</strong></span>
                     </h3>
 
                     <p id="printError" class="alert py-2 d-none" role="alert"></p>

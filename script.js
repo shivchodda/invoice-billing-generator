@@ -271,6 +271,18 @@ newInvoiceBtn.addEventListener("click", function(){
     }
 });
 
+function isValidPhone(phone){
+    const cleanedPhone = phone.replace(/[\s-]/g, "");
+
+    return /^(03\d{9}|\+923\d{9}|00923\d{9})$/.test(cleanedPhone);
+}
+
+function isValidName(name){
+   const value = name.trim();
+
+    return /^[a-zA-Z\s.'&()-]+(?:\s+\d+)?$/.test(value);
+}
+
 printBtn.addEventListener("click", function(){
     console.log("print button clicked");
     
@@ -286,6 +298,22 @@ printBtn.addEventListener("click", function(){
         customerPhone.value.trim() === "" ||
         customerAddress.value.trim() === "") {
            errors.push("- Fill in complete customer detail.");
+        }
+        console.log(isValidName(businessName.value), businessName.value);
+    if(businessName.value.trim() !== "" && !isValidName(businessName.value)){
+        errors.push("- Enter a valid business name.");
+    }
+
+    if(customerName.value.trim() !== "" && !isValidName(customerName.value)){
+        errors.push("- Enter a valid business name.");
+    }
+
+    if(businessPhone.value.trim() !== "" && !isValidPhone(businessPhone.value)){
+            errors.push("- Enter a valid business phone number.");
+        }
+
+    if(customerPhone.value.trim() !== "" && !isValidPhone(customerPhone.value)){
+            errors.push("- Enter a valid customer phone number.");
         }
 
     if(invoiceItems.querySelectorAll("tr:not(#noProducts)").length === 0){
