@@ -284,7 +284,6 @@ function isValidName(name){
 }
 
 printBtn.addEventListener("click", function(){
-    console.log("print button clicked");
     
     let errors = [];
 
@@ -299,13 +298,13 @@ printBtn.addEventListener("click", function(){
         customerAddress.value.trim() === "") {
            errors.push("- Fill in complete customer detail.");
         }
-        console.log(isValidName(businessName.value), businessName.value);
+
     if(businessName.value.trim() !== "" && !isValidName(businessName.value)){
         errors.push("- Enter a valid business name.");
     }
 
     if(customerName.value.trim() !== "" && !isValidName(customerName.value)){
-        errors.push("- Enter a valid business name.");
+        errors.push("- Enter a valid customer name.");
     }
 
     if(businessPhone.value.trim() !== "" && !isValidPhone(businessPhone.value)){

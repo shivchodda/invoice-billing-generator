@@ -91,34 +91,37 @@ label{
     font-weight: 700;
 }
 @media print{
-    header,
+
+    @page {
+        size: A4;
+        margin: 15mm;
+    }
+    body{
+        background-color: white !important;
+    }
+    body > header.d-flex,
     #left-column,
     #printBtn,
     #newInvoiceBtn,
     th:last-child,
-    td:last-child {
+    td:last-child,
+    .quantity-btn,
+    #discount,
+    label[for="discount"],
+    #invoiceDate,
+    #webDiscountRow,
+    #productError,
+    #printError{
         display: none !important;
     }
-    #receiptBusinessName{
+    #receiptBusinessName,
+    #receiptBusinessPhone,
+    #receiptBusinessAddress,
+    #receiptCustomerName,
+    #receiptCustomerPhone,
+    #receiptCustomerAddress
+    {
         display: block !important;
-    }
-    #receiptBusinessPhone{
-        display: block !important;
-    }
-    #receiptBusinessAddress{
-        display: block !important;
-    }
-    #receiptCustomerName{
-        display: block !important;
-    }
-    #receiptCustomerPhone{
-        display: block !important;
-    }
-    #receiptCustomerAddress{
-        display: block !important;
-    }
-    #invoiceDate{
-        display: none !important;
     }
     #receiptDate{
         display: inline !important;
@@ -127,35 +130,41 @@ label{
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
-        border-top: 10px solid rgb(40, 85, 78);
-        border-bottom: 2px solid rgb(40, 85, 78);
-        padding-bottom: 12px;
+        border-top: 10px solid rgb(55, 48, 163);
+        border-bottom: 2px solid rgb(55, 48, 163);
+        padding: 15px 0;
         margin-bottom: 20px;
-        border-radius: 15px;
+        border-radius: 0;
         
     }
     .receipt-title{
         text-align: right;
     }
+    .receipt-title h1{
+        color: rgb(55, 48, 163);
+        font-size: 30px;
+        font-weight: bold;
+    }
     .billed-to{
         margin-top: 25px;
         margin-bottom: 20px;
-        max-width: 55%;
+        max-width: 60%;
         display: block !important;
     }
     .billed-to h3{
         font-size: 16px;
         font-weight: bold;
+        color: rgb(55, 48, 163);
         margin-bottom: 8px;
     }
     .receipt-header p,
     .receipt-title p,
     .billed-to p{
-        margin: 1px;
+        margin: 3px 0;
         overflow-wrap: break-word;
     }
     table thead th{
-        background-color: rgb(40, 85, 78);
+        background-color: rgb(55, 48, 163);
         color: white !important;
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
@@ -176,17 +185,18 @@ label{
     }
     .bill-summary h3{
         font-size: 18px;
-        margin-bottom: 12px;
         display: flex;
         justify-content: space-between;
+        background-color: beige;
+        padding: 12px !important;
+        border-top: 2px solid rgb(55, 48, 163);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
     }
     .bill-summary > div {
         margin-bottom: 8px;
     }
-    label[for="discount"],
-    #discount{
-        display: none !important;
-    }
+
     .container{
         max-width: 100% !important;
         width: 100% !important;
@@ -201,16 +211,17 @@ label{
         max-width: 100% !important;
         flex: none !important;
     }
-    .quantity-btn{
-        display: none !important;
+    #right-column .card{
+        border: none !important;
+        box-shadow: none !important;
     }
     
     .receipt-header > div:first-child{
         max-width: 55%;
         overflow-wrap: break-word;
     }
-    #webDiscountRow{
-        display: none !important;
+    #finalTotal{
+        color: rgb(55, 48, 163) !important;
     }
 }
 #receiptBusinessName{
